@@ -47,7 +47,7 @@ export default function Home() {
       <section className="relative h-screen flex items-center pt-20 overflow-hidden bg-black">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-black via-black to-[#050505] z-10 opacity-90" />
-          <div className="absolute inset-0 bg-[url('/image/img_03.jpg')] bg-cover bg-center" />
+          <div className="absolute inset-0 bg-[url('/image/')] bg-cover bg-center" />
           
           {/* Animated Overlay pattern */}
           <motion.div 

@@ -3,31 +3,38 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
-import { X } from "lucide-react";
+import { X, Play } from "lucide-react";
 
-const images = [
-  "/image/img_03.jpg",
-  "/image/img_05.jpg",
-  "/image/img_06.jpg",
-  "/image/img_07.jpg",
-  "/image/img_08.jpg",
-  "/image/img_09.jpg",
-  "/image/img_10.jpg",
-  "/image/img_11.jpg",
-  "/image/img_15.jpg",
-  "/image/img_17.jpg",
-  "/image/img_18.jpg",
-  "/image/img_19.jpg",
-  "/image/img_20.jpg",
+type MediaItem = {
+  type: "image" | "video";
+  src: string;
+};
+
+const mediaItems: MediaItem[] = [
+  { type: "video", src: "/image/vid_01.mp4" },
+  { type: "video", src: "/image/vid_02.mp4" },
+  { type: "image", src: "/image/img_03.jpg" },
+  { type: "image", src: "/image/img_05.jpg" },
+  { type: "image", src: "/image/img_06.jpg" },
+  { type: "image", src: "/image/img_07.jpg" },
+  { type: "image", src: "/image/img_08.jpg" },
+  { type: "image", src: "/image/img_09.jpg" },
+  { type: "image", src: "/image/img_10.jpg" },
+  { type: "image", src: "/image/img_11.jpg" },
+  { type: "image", src: "/image/img_15.jpg" },
+  { type: "image", src: "/image/img_17.jpg" },
+  { type: "image", src: "/image/img_18.jpg" },
+  { type: "image", src: "/image/img_19.jpg" },
+  { type: "image", src: "/image/img_20.jpg" },
 ];
 
 export default function GalleryPage() {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedItem, setSelectedItem] = useState<MediaItem | null>(null);
 
-  // Split images into three columns for a staggered responsive masonry-like grid layout
-  const col1 = images.filter((_, i) => i % 3 === 0);
-  const col2 = images.filter((_, i) => i % 3 === 1);
-  const col3 = images.filter((_, i) => i % 3 === 2);
+  // Split media into three columns for a staggered responsive masonry-like grid layout
+  const col1 = mediaItems.filter((_, i) => i % 3 === 0);
+  const col2 = mediaItems.filter((_, i) => i % 3 === 1);
+  const col3 = mediaItems.filter((_, i) => i % 3 === 2);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -85,21 +92,38 @@ export default function GalleryPage() {
           >
             {/* Column 1 */}
             <div className="flex flex-col gap-6">
-              {col1.map((src, index) => (
+              {col1.map((item, index) => (
                 <motion.div 
                   variants={itemVariants} 
                   key={index} 
                   className="relative group cursor-pointer overflow-hidden rounded-xl shadow-md border border-gray-100"
-                  onClick={() => setSelectedImage(src)}
+                  onClick={() => setSelectedItem(item)}
                 >
                   <div className="relative w-full overflow-hidden" style={{ paddingTop: index % 2 === 0 ? '75%' : '100%' }}>
-                    <Image 
-                      src={src} 
-                      alt={`Gallery Image ${index + 1}`} 
-                      fill 
-                      className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" 
-                    />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
+                    {item.type === "video" ? (
+                      <video 
+                        src={item.src} 
+                        className="w-full h-full absolute inset-0 object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" 
+                        muted 
+                        loop 
+                        autoPlay 
+                        playsInline 
+                      />
+                    ) : (
+                      <Image 
+                        src={item.src} 
+                        alt={`Gallery Image ${index + 1}`} 
+                        fill 
+                        className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" 
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                      {item.type === "video" && (
+                        <div className="w-12 h-12 rounded-full bg-white/80 flex items-center justify-center transform scale-90 group-hover:scale-100 transition-all duration-300 shadow-md">
+                          <Play className="text-black ml-1" size={20} fill="black" />
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               ))}
@@ -107,21 +131,38 @@ export default function GalleryPage() {
 
             {/* Column 2 */}
             <div className="flex flex-col gap-6">
-              {col2.map((src, index) => (
+              {col2.map((item, index) => (
                 <motion.div 
                   variants={itemVariants} 
                   key={index} 
                   className="relative group cursor-pointer overflow-hidden rounded-xl shadow-md border border-gray-100"
-                  onClick={() => setSelectedImage(src)}
+                  onClick={() => setSelectedItem(item)}
                 >
                   <div className="relative w-full overflow-hidden" style={{ paddingTop: index % 2 === 0 ? '100%' : '75%' }}>
-                    <Image 
-                      src={src} 
-                      alt={`Gallery Image ${index + 1}`} 
-                      fill 
-                      className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" 
-                    />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
+                    {item.type === "video" ? (
+                      <video 
+                        src={item.src} 
+                        className="w-full h-full absolute inset-0 object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" 
+                        muted 
+                        loop 
+                        autoPlay 
+                        playsInline 
+                      />
+                    ) : (
+                      <Image 
+                        src={item.src} 
+                        alt={`Gallery Image ${index + 1}`} 
+                        fill 
+                        className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" 
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                      {item.type === "video" && (
+                        <div className="w-12 h-12 rounded-full bg-white/80 flex items-center justify-center transform scale-90 group-hover:scale-100 transition-all duration-300 shadow-md">
+                          <Play className="text-black ml-1" size={20} fill="black" />
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               ))}
@@ -129,21 +170,38 @@ export default function GalleryPage() {
 
             {/* Column 3 */}
             <div className="flex flex-col gap-6">
-              {col3.map((src, index) => (
+              {col3.map((item, index) => (
                 <motion.div 
                   variants={itemVariants} 
                   key={index} 
                   className="relative group cursor-pointer overflow-hidden rounded-xl shadow-md border border-gray-100"
-                  onClick={() => setSelectedImage(src)}
+                  onClick={() => setSelectedItem(item)}
                 >
                   <div className="relative w-full overflow-hidden" style={{ paddingTop: index % 2 === 0 ? '85%' : '120%' }}>
-                    <Image 
-                      src={src} 
-                      alt={`Gallery Image ${index + 1}`} 
-                      fill 
-                      className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" 
-                    />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
+                    {item.type === "video" ? (
+                      <video 
+                        src={item.src} 
+                        className="w-full h-full absolute inset-0 object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" 
+                        muted 
+                        loop 
+                        autoPlay 
+                        playsInline 
+                      />
+                    ) : (
+                      <Image 
+                        src={item.src} 
+                        alt={`Gallery Image ${index + 1}`} 
+                        fill 
+                        className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" 
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                      {item.type === "video" && (
+                        <div className="w-12 h-12 rounded-full bg-white/80 flex items-center justify-center transform scale-90 group-hover:scale-100 transition-all duration-300 shadow-md">
+                          <Play className="text-black ml-1" size={20} fill="black" />
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               ))}
@@ -153,14 +211,14 @@ export default function GalleryPage() {
       </section>
 
       {/* FULLSCREEN LIGHTBOX */}
-      {selectedImage && (
+      {selectedItem && (
         <div 
           className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 backdrop-blur-sm"
-          onClick={() => setSelectedImage(null)}
+          onClick={() => setSelectedItem(null)}
         >
           <button 
             className="absolute top-6 right-6 text-white hover:text-maa-gold transition-colors z-[110]"
-            onClick={() => setSelectedImage(null)}
+            onClick={() => setSelectedItem(null)}
           >
             <X size={40} />
           </button>
@@ -173,12 +231,21 @@ export default function GalleryPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative w-full aspect-video md:aspect-auto md:h-[80vh] bg-transparent">
-              <Image 
-                src={selectedImage} 
-                alt="Selected Gallery Image" 
-                fill 
-                className="object-contain" 
-              />
+              {selectedItem.type === "video" ? (
+                <video 
+                  src={selectedItem.src} 
+                  className="w-full h-full max-h-[80vh] object-contain" 
+                  controls 
+                  autoPlay 
+                />
+              ) : (
+                <Image 
+                  src={selectedItem.src} 
+                  alt="Selected Gallery Media" 
+                  fill 
+                  className="object-contain" 
+                />
+              )}
             </div>
           </motion.div>
         </div>
