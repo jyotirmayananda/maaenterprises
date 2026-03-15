@@ -5,7 +5,21 @@ import Image from "next/image";
 import { useState } from "react";
 import { X } from "lucide-react";
 
-const images = Array.from({ length: 20 }, (_, i) => `/image/img_${String(i + 1).padStart(2, "0")}.jpg`);
+const images = [
+  "/image/img_03.jpg",
+  "/image/img_05.jpg",
+  "/image/img_06.jpg",
+  "/image/img_07.jpg",
+  "/image/img_08.jpg",
+  "/image/img_09.jpg",
+  "/image/img_10.jpg",
+  "/image/img_11.jpg",
+  "/image/img_15.jpg",
+  "/image/img_17.jpg",
+  "/image/img_18.jpg",
+  "/image/img_19.jpg",
+  "/image/img_20.jpg",
+];
 
 export default function GalleryPage() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);

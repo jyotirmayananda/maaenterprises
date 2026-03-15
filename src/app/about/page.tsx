@@ -89,7 +89,7 @@ export default function AboutPage() {
                <h3 className="text-3xl font-bold text-white mt-2">Khordha Industrial Estate</h3>
             </div>
             {/* Using a placeholder for the factory exterior/interior */}
-            <div className="absolute inset-0 bg-[url('/image/img_01.jpg')] bg-cover bg-center" />
+            <div className="absolute inset-0 bg-[url('/image/img_06.jpg')] bg-cover bg-center" />
           </motion.div>
         </div>
       </section>

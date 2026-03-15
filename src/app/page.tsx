@@ -47,7 +47,7 @@ export default function Home() {
       <section className="relative h-screen flex items-center pt-20 overflow-hidden bg-black">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-black via-black to-[#050505] z-10 opacity-90" />
-          <div className="absolute inset-0 bg-[url('/image/img_02.jpg')] bg-cover bg-center" />
+          <div className="absolute inset-0 bg-[url('/image/img_03.jpg')] bg-cover bg-center" />
           
           {/* Animated Overlay pattern */}
           <motion.div 
@@ -215,7 +215,7 @@ export default function Home() {
 
       {/* INDUSTRIES WE SERVE */}
       <section className="py-24 bg-black relative text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-20 bg-[url('/image/img_04.jpg')] bg-cover bg-fixed" />
+        <div className="absolute inset-0 opacity-20 bg-[url('/image/img_05.jpg')] bg-cover bg-fixed" />
         <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black" />
         
         <div className="container mx-auto px-6 md:px-12 relative z-10">
